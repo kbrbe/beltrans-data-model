@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BELTRANS data model specification</title>
+    <meta charset='utf-8'>
+
+    <link rel="stylesheet" type="text/css" href="../resources/css/style.css">
+    <link rel="stylesheet" type="text/css" href="../resources/css/extras.css">
+    <script src='https://www.w3.org/Tools/respec/respec-w3c' class='remove' defer></script>
+    <script class='remove'>
+        var respecConfig = {
+            specStatus: "unofficial",
+            shortName: "beltrans-data-model",
+            authors: [
+                {
+                    name: "Sven Lieber",
+                    url: "https://sven-lieber.org",
+                    company: "Royal Library of Belgium (KBR)",
+                }
+            ],
+            doRdfa: "true",
+            copyrightStart: "2026",
+            edDraftURI: "https://w3id.org/beltrans/data-model/",
+            otherLinks: [
+            {
+              key: "This Version",
+              data: [{
+                value: "https://w3id.org/beltrans/data-model/spec/%thisDate%/",
+                href: "https://w3id.org/beltrans/data-model/spec/%thisDate%/"
+            }]
+            },
+            {
+              key: "Previous Version",
+              data: [{
+                value: "https://w3id.org/beltrans/data-model/%prevDate%/",
+                href: "https://w3id.org/beltrans/data-model/%prevDate%/"
+              }]
+            }
+            ],
+            editors: [
+                {
+                    name: "Sven Lieber",
+                    url: "https://sven-lieber.org",
+                    company: "Royal Library of Belgium (KBR)",
+                }
+            ],
+            localBiblio:  {
+                "RDF": {
+                  title: "RDF 1.1 Concepts and Abstract Syntax"
+                  , href: "https://www.w3.org/TR/rdf11-concepts/"
+                  , publisher: "W3C"
+                },
+                "DPV": {
+                  title: "Data Privcay Vocabulary (DPV), version 2.1"
+                  , href: "https://w3c.github.io/dpv/2.1/dpv/"
+                  , publisher: "W3C Data Privacy Vocabularies and Contorls Community Group (DPVCG)"
+                },
+                "GDPR": {
+                  title: "General Data Protection Regulation"
+                  , href: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0679-20160504"
+                },
+
+                "SHACL": {
+                  title: "Shapes Constraint Langauge (SHACL)"
+                  , href: "https://www.w3.org/TR/shacl/"
+                  , publisher: "W3C"
+                },
+                "MARC21Bib": {
+                  title: "MARC21 Format for Bibliographic Data"
+                  , href: "https://www.loc.gov/marc/bibliographic/"
+                  , publisher: "Library of Congress (United States)"
+                },
+                "MARC21Aut": {
+                  title: "MARC21 Format for Authority Data"
+                  , href: "https://www.loc.gov/marc/authority/"
+                  , publisher: "Library of Congress (United States)"
+                },
+                "RFC2119": {
+                 href: "https://www.rfc-editor.org/rfc/rfc2119",
+                 title: "Key words for use in RFCs to Indicate Requirement Levels",
+                 authors: [
+                        "S. Bradner"
+                    ],
+                 status: "Best Current Practice",
+                 publisher: "IETF",
+                 id: "rfc2119",
+                 date: "March 1997"
+                },
+                "RFC5646": {
+                "href": "https://www.rfc-editor.org/rfc/rfc5646",
+                "title": "Tags for Identifying Languages",
+                "authors": [
+                    "A. Phillips, Ed.",
+                    "M. Davis, Ed."
+                ],
+                "status": "Best Current Practice",
+                "obsoletes": [
+                    "RFC4646"
+                ],
+                "publisher": "IETF",
+                "id": "rfc5646",
+                "date": "September 2009"
+              },
+              "ISO8601:2019-1": {
+                  "href": "https://www.iso.org/standard/70907.html",
+                  "publisher": "International Organization for Standardization (ISO)",
+                  "date": "2019",
+                  "status": "ISO 8601-1:2019",
+                  "title": "Date and time — Representations for information interchange — Part 1: Basic rules. ISO 8601-1:2019.",
+                  "id": "ISO8601-1"
+              },
+              "ISO8601:2019-2": {
+                    "href": "https://www.iso.org/standard/70908.html",
+                    "publisher": "International Organization for Standardization (ISO)",
+                    "date": "2019",
+                    "status": "ISO 8601-2:2019",
+                    "title": "Date and time — Representations for information interchange — Part 2: Extensions. ISO 8601-2:2019.",
+                    "id": "ISO8601-2"
+                }
+           }
+        };
+    </script>
+</head>
+<body>
+<section id='abstract' data-include="section/abstract.md" data-include-format="markdown"></section>
+
+<section id='sotd'>
+    <p>
+        This document was created as part of the BELSPO-funded BRAIN2.0 research project BELTRANS.
+    </p>
+</section>
+
+<section id='introduction' data-include="section/introduction.md" data-include-format="markdown"></section>
+
+<section id='terminology' data-include="section/terminology.md" data-include-format="markdown"></section>
+
+<section id="data-model" data-include="section/data-model.md" data-include-format="markdown"></section>
+
+<section id="serialization" data-include="section/serialization.md" data-include-format="markdown"></section>
+
+
+</body>
+</html>

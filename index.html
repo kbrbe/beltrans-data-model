@@ -1,0 +1,1558 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+<meta charset="utf-8">
+<meta name="generator" content="ReSpec 35.6.1">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<style>
+span.example-title{text-transform:none}
+:is(aside,div).example,div.illegal-example{padding:.5em;margin:1em 0;position:relative;clear:both}
+div.illegal-example{color:red}
+div.illegal-example p{color:#000}
+aside.example div.example{border-left-width:.1em;border-color:#999;background:#fff}
+</style>
+<style>
+.issue-label{text-transform:initial}
+.warning>p:first-child{margin-top:0}
+.warning{padding:.5em;border-left-width:.5em;border-left-style:solid}
+span.warning{padding:.1em .5em .15em}
+.issue.closed span.issue-number{text-decoration:line-through}
+.issue.closed span.issue-number::after{content:" (Closed)";font-size:smaller}
+.warning{border-color:#f11;border-color:var(--warning-border,#f11);border-width:.2em;border-style:solid;background:#fbe9e9;background:var(--warning-bg,#fbe9e9);color:#000;color:var(--text,#000)}
+.warning-title:before{content:"⚠";font-size:1.3em;float:left;padding-right:.3em;margin-top:-.3em}
+li.task-list-item{list-style:none}
+input.task-list-item-checkbox{margin:0 .35em .25em -1.6em;vertical-align:middle}
+.issue a.respec-gh-label{padding:5px;margin:0 2px 0 2px;font-size:10px;text-transform:none;text-decoration:none;font-weight:700;border-radius:4px;position:relative;bottom:2px;border:none;display:inline-block}
+</style>
+<style>
+dfn{cursor:pointer}
+.dfn-panel{position:absolute;z-index:35;min-width:300px;max-width:500px;padding:.5em .75em;margin-top:.6em;font-family:"Helvetica Neue",sans-serif;font-size:small;background:#fff;background:var(--indextable-hover-bg,#fff);color:#000;color:var(--text,#000);box-shadow:0 1em 3em -.4em rgba(0,0,0,.3),0 0 1px 1px rgba(0,0,0,.05);box-shadow:0 1em 3em -.4em var(--tocsidebar-shadow,rgba(0,0,0,.3)),0 0 1px 1px var(--tocsidebar-shadow,rgba(0,0,0,.05));border-radius:2px}
+.dfn-panel:not(.docked)>.caret{position:absolute;top:-9px}
+.dfn-panel:not(.docked)>.caret::after,.dfn-panel:not(.docked)>.caret::before{content:"";position:absolute;border:10px solid transparent;border-top:0;border-bottom:10px solid #fff;border-bottom-color:var(--indextable-hover-bg,#fff);top:0}
+.dfn-panel:not(.docked)>.caret::before{border-bottom:9px solid #a2a9b1;border-bottom-color:var(--indextable-hover-bg,#a2a9b1)}
+.dfn-panel *{margin:0}
+.dfn-panel b{display:block;color:#000;color:var(--text,#000);margin-top:.25em}
+.dfn-panel ul a[href]{color:#333;color:var(--text,#333)}
+.dfn-panel>div{display:flex}
+.dfn-panel a.self-link{font-weight:700;margin-right:auto}
+.dfn-panel .marker{padding:.1em;margin-left:.5em;border-radius:.2em;text-align:center;white-space:nowrap;font-size:90%;color:#040b1c}
+.dfn-panel .marker.dfn-exported{background:#d1edfd;box-shadow:0 0 0 .125em #1ca5f940}
+.dfn-panel .marker.idl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel a:not(:hover){text-decoration:none!important;border-bottom:none!important}
+.dfn-panel a[href]:hover{border-bottom-width:1px}
+.dfn-panel ul{padding:0}
+.dfn-panel li{margin-left:1em}
+.dfn-panel.docked{position:fixed;left:.5em;top:unset;bottom:2em;margin:0 auto;max-width:calc(100vw - .75em * 2 - .5em - .2em * 2);max-height:30vh;overflow:auto}
+</style>
+    
+<title>BELTRANS data model specification</title>
+    
+
+    
+<link rel="stylesheet" type="text/css" href="./resources/css/style.css">
+    
+<link rel="stylesheet" type="text/css" href="./resources/css/extras.css">
+    
+    
+
+<style id="respec-mainstyle">
+@keyframes pop{
+0%{transform:scale(1,1)}
+25%{transform:scale(1.25,1.25);opacity:.75}
+100%{transform:scale(1,1)}
+}
+a.internalDFN{color:inherit;border-bottom:1px solid #99c;text-decoration:none}
+a.externalDFN{color:inherit;border-bottom:1px dotted #ccc;text-decoration:none}
+a.bibref{text-decoration:none}
+.respec-offending-element:target{animation:pop .25s ease-in-out 0s 1}
+.respec-offending-element,a[href].respec-offending-element{text-decoration:red wavy underline}
+@supports not (text-decoration:red wavy underline){
+.respec-offending-element:not(pre){display:inline-block}
+.respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}
+}
+#references :target{background:#eaf3ff;animation:pop .4s ease-in-out 0s 1}
+cite .bibref{font-style:italic}
+a[href].orcid{padding-left:4px;padding-right:4px}
+a[href].orcid>svg{margin-bottom:-2px}
+ol.tof,ul.tof{list-style:none outside none}
+.caption{margin-top:.5em;font-style:italic}
+#issue-summary>ul{column-count:2}
+#issue-summary li{list-style:none;display:inline-block}
+details.respec-tests-details{margin-left:1em;display:inline-block;vertical-align:top}
+details.respec-tests-details>*{padding-right:2em}
+details.respec-tests-details[open]{z-index:999999;position:absolute;border:thin solid #cad3e2;border-radius:.3em;background-color:#fff;padding-bottom:.5em}
+details.respec-tests-details[open]>summary{border-bottom:thin solid #cad3e2;padding-left:1em;margin-bottom:1em;line-height:2em}
+details.respec-tests-details>ul{width:100%;margin-top:-.3em}
+details.respec-tests-details>li{padding-left:1em}
+.self-link:hover{opacity:1;text-decoration:none;background-color:transparent}
+aside.example .marker>a.self-link{color:inherit}
+.header-wrapper{display:flex;align-items:baseline}
+:is(h2,h3,h4,h5,h6):not(#toc>h2,#abstract>h2,#sotd>h2,.head>h2){position:relative;left:-.5em}
+:is(h2,h3,h4,h5,h6):not(#toch2)+a.self-link{color:inherit;order:-1;position:relative;left:-1.1em;font-size:1rem;opacity:.5}
+:is(h2,h3,h4,h5,h6)+a.self-link::before{content:"§";text-decoration:none;color:var(--heading-text)}
+:is(h2,h3)+a.self-link{top:-.2em}
+:is(h4,h5,h6)+a.self-link::before{color:#000}
+@media (max-width:767px){
+dd{margin-left:0}
+}
+@media print{
+.removeOnSave{display:none}
+}
+</style>
+<meta name="color-scheme" content="light">
+<meta name="description" content="This document defines the data model of BELTRANS.">
+<style>
+.hljs{--base:#fafafa;--mono-1:#383a42;--mono-2:#686b77;--mono-3:#717277;--hue-1:#0b76c5;--hue-2:#336ae3;--hue-3:#a626a4;--hue-4:#42803c;--hue-5:#ca4706;--hue-5-2:#c91243;--hue-6:#986801;--hue-6-2:#9a6a01}
+@media (prefers-color-scheme:dark){
+.hljs{--base:#282c34;--mono-1:#abb2bf;--mono-2:#818896;--mono-3:#5c6370;--hue-1:#56b6c2;--hue-2:#61aeee;--hue-3:#c678dd;--hue-4:#98c379;--hue-5:#e06c75;--hue-5-2:#be5046;--hue-6:#d19a66;--hue-6-2:#e6c07b}
+}
+.hljs{display:block;overflow-x:auto;padding:.5em;color:#383a42;color:var(--mono-1,#383a42);background:#fafafa;background:var(--base,#fafafa)}
+.hljs-comment,.hljs-quote{color:#717277;color:var(--mono-3,#717277);font-style:italic}
+.hljs-doctag,.hljs-formula,.hljs-keyword{color:#a626a4;color:var(--hue-3,#a626a4)}
+.hljs-deletion,.hljs-name,.hljs-section,.hljs-selector-tag,.hljs-subst{color:#ca4706;color:var(--hue-5,#ca4706);font-weight:700}
+.hljs-literal{color:#0b76c5;color:var(--hue-1,#0b76c5)}
+.hljs-addition,.hljs-attribute,.hljs-meta-string,.hljs-regexp,.hljs-string{color:#42803c;color:var(--hue-4,#42803c)}
+.hljs-built_in,.hljs-class .hljs-title{color:#9a6a01;color:var(--hue-6-2,#9a6a01)}
+.hljs-attr,.hljs-number,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-pseudo,.hljs-template-variable,.hljs-type,.hljs-variable{color:#986801;color:var(--hue-6,#986801)}
+.hljs-bullet,.hljs-link,.hljs-meta,.hljs-selector-id,.hljs-symbol,.hljs-title{color:#336ae3;color:var(--hue-2,#336ae3)}
+.hljs-emphasis{font-style:italic}
+.hljs-strong{font-weight:700}
+.hljs-link{text-decoration:underline}
+</style>
+<style>
+var:hover{text-decoration:underline;cursor:pointer}
+var.respec-hl{color:var(--color,#000);background-color:var(--bg-color);box-shadow:0 0 0 2px var(--bg-color)}
+@media (prefers-color-scheme:dark){
+var.respec-hl{filter:saturate(.9) brightness(.9)}
+}
+var.respec-hl-c1{--bg-color:#f4d200}
+var.respec-hl-c2{--bg-color:#ff87a2}
+var.respec-hl-c3{--bg-color:#96e885}
+var.respec-hl-c4{--bg-color:#3eeed2}
+var.respec-hl-c5{--bg-color:#eacfb6}
+var.respec-hl-c6{--bg-color:#82ddff}
+var.respec-hl-c7{--bg-color:#ffbcf2}
+@media print{
+var.respec-hl{background:0 0;color:#000;box-shadow:unset}
+}
+</style>
+<style>
+var{position:relative;cursor:pointer}
+var[data-type]::after,var[data-type]::before{position:absolute;left:50%;top:-6px;opacity:0;transition:opacity .4s;pointer-events:none}
+var[data-type]::before{content:"";transform:translateX(-50%);border-width:4px 6px 0 6px;border-style:solid;border-color:transparent;border-top-color:#222}
+var[data-type]::after{content:attr(data-type);transform:translateX(-50%) translateY(-100%);background:#222;text-align:center;font-family:"Dank Mono","Fira Code",monospace;font-style:normal;padding:6px;border-radius:3px;color:#daca88;text-indent:0;font-weight:400}
+var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
+</style>
+<script id="initialUserConfig" type="application/json">{
+  "specStatus": "unofficial",
+  "shortName": "beltrans-data-model",
+  "authors": [
+    {
+      "name": "Sven Lieber",
+      "url": "https://sven-lieber.org",
+      "company": "Royal Library of Belgium (KBR)"
+    }
+  ],
+  "doRdfa": "true",
+  "copyrightStart": "2026",
+  "edDraftURI": "https://w3id.org/beltrans/data-model/spec/",
+  "otherLinks": [
+    {
+      "key": "This Version",
+      "data": [
+        {
+          "value": "https://w3id.org/metabelgica/data-model/spec/20260206/",
+          "href": "https://w3id.org/metabelgica/data-model/spec/20260206/"
+        }
+      ]
+    },
+    {
+      "key": "Previous Version",
+      "data": [
+        {
+          "value": "https://w3id.org/metabelgica/data-model/spec/undefined/",
+          "href": "https://w3id.org/metabelgica/data-model/spec/undefined/"
+        }
+      ]
+    }
+  ],
+  "editors": [
+    {
+      "name": "Sven Lieber",
+      "url": "https://sven-lieber.org",
+      "company": "Royal Library of Belgium (KBR)"
+    }
+  ],
+  "localBiblio": {
+    "RDF": {
+      "title": "RDF 1.1 Concepts and Abstract Syntax",
+      "href": "https://www.w3.org/TR/rdf11-concepts/",
+      "publisher": "W3C"
+    },
+    "DPV": {
+      "title": "Data Privcay Vocabulary (DPV), version 2.1",
+      "href": "https://w3c.github.io/dpv/2.1/dpv/",
+      "publisher": "W3C Data Privacy Vocabularies and Contorls Community Group (DPVCG)"
+    },
+    "GDPR": {
+      "title": "General Data Protection Regulation",
+      "href": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0679-20160504",
+      "id": "gdpr"
+    },
+    "SHACL": {
+      "title": "Shapes Constraint Langauge (SHACL)",
+      "href": "https://www.w3.org/TR/shacl/",
+      "publisher": "W3C"
+    },
+    "MARC21Bib": {
+      "title": "MARC21 Format for Bibliographic Data",
+      "href": "https://www.loc.gov/marc/bibliographic/",
+      "publisher": "Library of Congress (United States)"
+    },
+    "MARC21Aut": {
+      "title": "MARC21 Format for Authority Data",
+      "href": "https://www.loc.gov/marc/authority/",
+      "publisher": "Library of Congress (United States)",
+      "id": "marc21aut"
+    },
+    "RFC2119": {
+      "href": "https://www.rfc-editor.org/rfc/rfc2119",
+      "title": "Key words for use in RFCs to Indicate Requirement Levels",
+      "authors": [
+        "S. Bradner"
+      ],
+      "status": "Best Current Practice",
+      "publisher": "IETF",
+      "id": "rfc2119",
+      "date": "March 1997"
+    },
+    "RFC5646": {
+      "href": "https://www.rfc-editor.org/rfc/rfc5646",
+      "title": "Tags for Identifying Languages",
+      "authors": [
+        "A. Phillips, Ed.",
+        "M. Davis, Ed."
+      ],
+      "status": "Best Current Practice",
+      "obsoletes": [
+        "RFC4646"
+      ],
+      "publisher": "IETF",
+      "id": "rfc5646",
+      "date": "September 2009"
+    },
+    "ISO8601:2019-1": {
+      "href": "https://www.iso.org/standard/70907.html",
+      "publisher": "International Organization for Standardization (ISO)",
+      "date": "2019",
+      "status": "ISO 8601-1:2019",
+      "title": "Date and time — Representations for information interchange — Part 1: Basic rules. ISO 8601-1:2019.",
+      "id": "ISO8601-1"
+    },
+    "ISO8601:2019-2": {
+      "href": "https://www.iso.org/standard/70908.html",
+      "publisher": "International Organization for Standardization (ISO)",
+      "date": "2019",
+      "status": "ISO 8601-2:2019",
+      "title": "Date and time — Representations for information interchange — Part 2: Extensions. ISO 8601-2:2019.",
+      "id": "ISO8601-2"
+    }
+  },
+  "publishISODate": "2026-02-05T00:00:00.000Z",
+  "generatedSubtitle": "Unofficial Draft 05 February 2026"
+}</script>
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/W3C-UD"></head>
+<body class="h-entry"><div class="head">
+    
+    <h1 id="title" class="title">BELTRANS data model specification</h1> 
+    <p id="w3c-state">Unofficial Draft <time class="dt-published" datetime="2026-02-05">05 February 2026</time></p>
+    <details open="">
+      <summary>More details about this document</summary>
+      <dl>
+        
+        <dt>Latest published version:</dt><dd>
+                <a href="https://www.w3.org/beltrans-data-model/">https://www.w3.org/beltrans-data-model/</a>
+              </dd>
+        <dt>Latest editor's draft:</dt><dd><a href="https://w3id.org/beltrans/data-model/spec/">https://w3id.org/beltrans/data-model/spec/</a></dd>
+        
+        
+        
+        
+        
+        
+        <dt>Editor:</dt><dd class="editor p-author h-card vcard">
+    <a class="u-url url p-name fn" href="https://sven-lieber.org">Sven Lieber</a> (<span class="p-org org h-org">Royal Library of Belgium (KBR)</span>)
+  </dd>
+        
+        <dt>Author:</dt><dd class="editor p-author h-card vcard">
+    <a class="u-url url p-name fn" href="https://sven-lieber.org">Sven Lieber</a> (<span class="p-org org h-org">Royal Library of Belgium (KBR)</span>)
+  </dd>
+        
+        
+        <dt>This Version</dt><dd>
+    <a href="https://w3id.org/metabelgica/data-model/spec/20260206/">https://w3id.org/metabelgica/data-model/spec/20260206/</a>
+  </dd><dt>Previous Version</dt><dd>
+    <a href="https://w3id.org/metabelgica/data-model/spec/undefined/">https://w3id.org/metabelgica/data-model/spec/undefined/</a>
+  </dd>
+      </dl>
+    </details>
+    
+    
+    <p class="copyright">
+      Copyright ©
+      2026
+      the document editors/authors.
+      Text is available under the
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/legalcode">Creative Commons Attribution 4.0 International Public License</a>; additional terms may apply.
+    </p>
+    <hr title="Separator for header">
+  </div>
+<section id="abstract" class="introductory"><h2>Abstract</h2>
+<p>This document defines the data model of BELTRANS.</p>
+</section>
+
+<section id="sotd" class="introductory"><h2>Status of This Document</h2><p>
+      This document is a draft of a potential specification. It has no official
+      standing of any kind and does not represent the support or consensus of
+      any standards organization.
+    </p>
+    <p>
+        This document was created as part of the BELSPO-funded BRAIN2.0 research project BELTRANS.
+    </p>
+</section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#sotd">Status of This Document</a></li><li class="tocline"><a class="tocxref" href="#introduction"><bdi class="secno">1. </bdi>Introduction</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#conformance"><bdi class="secno">1.1 </bdi>Conformance</a></li><li class="tocline"><a class="tocxref" href="#open-world-assumption"><bdi class="secno">1.2 </bdi>Open World Assumption</a></li></ol></li><li class="tocline"><a class="tocxref" href="#terminology"><bdi class="secno">2. </bdi>Terminology</a></li><li class="tocline"><a class="tocxref" href="#data-model"><bdi class="secno">3. </bdi>Data model</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#overview"><bdi class="secno">3.1 </bdi>Overview</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#prov-o-model"><bdi class="secno">3.1.1 </bdi>PROV-O model</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#agents"><bdi class="secno">3.1.1.1 </bdi>Agents</a></li><li class="tocline"><a class="tocxref" href="#activities"><bdi class="secno">3.1.1.2 </bdi>Activities</a></li><li class="tocline"><a class="tocxref" href="#entities"><bdi class="secno">3.1.1.3 </bdi>Entities</a></li></ol></li><li class="tocline"><a class="tocxref" href="#web-annotations"><bdi class="secno">3.1.2 </bdi>Web annotations</a></li></ol></li><li class="tocline"><a class="tocxref" href="#translations"><bdi class="secno">3.2 </bdi>Translations</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#genre-of-translations"><bdi class="secno">3.2.1 </bdi>Genre of translations</a></li><li class="tocline"><a class="tocxref" href="#creation-of-translations"><bdi class="secno">3.2.2 </bdi>Creation of translations</a></li><li class="tocline"><a class="tocxref" href="#links-to-contributors"><bdi class="secno">3.2.3 </bdi>Links to contributors</a></li><li class="tocline"><a class="tocxref" href="#links-to-locations"><bdi class="secno">3.2.4 </bdi>Links to locations</a></li><li class="tocline"><a class="tocxref" href="#generatedID"><bdi class="secno">3.2.5 </bdi>??</a></li><li class="tocline"><a class="tocxref" href="#other-literal-values-of-translations"><bdi class="secno">3.2.6 </bdi>Other literal values of translations</a></li></ol></li><li class="tocline"><a class="tocxref" href="#contributors"><bdi class="secno">3.3 </bdi>Contributors</a></li><li class="tocline"><a class="tocxref" href="#location"><bdi class="secno">3.4 </bdi>Location</a></li><li class="tocline"><a class="tocxref" href="#originals"><bdi class="secno">3.5 </bdi>Originals</a></li><li class="tocline"><a class="tocxref" href="#works"><bdi class="secno">3.6 </bdi>Works</a></li></ol></li><li class="tocline"><a class="tocxref" href="#serialization"><bdi class="secno">4. </bdi>Corpus Serialization</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#multi-graph-serialization"><bdi class="secno">4.1 </bdi>Multi-graph serialization</a></li><li class="tocline"><a class="tocxref" href="#single-graph-serialization"><bdi class="secno">4.2 </bdi>Single-graph serialization</a></li></ol></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">A. </bdi>References</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#normative-references"><bdi class="secno">A.1 </bdi>Normative references</a></li></ol></li></ol></nav>
+
+<section id="introduction"><div class="header-wrapper"><h2 id="x1-introduction"><bdi class="secno">1. </bdi>Introduction</h2><a class="self-link" href="#introduction" aria-label="Permalink for Section 1."></a></div>
+<p>The project <em>Intra-Belgian literary translations since 1970 (BELTRANS)</em> studies the untold history of literary translation flows in Belgium between French and Dutch in the period 1970-2020.</p>
+<p>As part of the research activities, a corpus of bibliographic and authority metadata was created based on various data sources.
+For semantic interoperability we used the Resource Description Framework (RDF) to integrate the data.</p>
+<p>In essence, we use concepts of the W3C Provenance Ontology (PROV-O) as basis
+and reuse as much as possible RDF terms from the common schema.org vocabulary
+and other more specialized vocabularies such as from the Bibframe ontology.
+Where necessary we defined our own terms.</p>
+<p>This document specifies the used RDF terms and provides examples around the different key concepts</p>
+<ul>
+<li>Translations</li>
+<li>Contributors</li>
+<li>Locations</li>
+<li>Originals</li>
+<li>Works</li>
+</ul>
+<p>as well as how these terms were serialized in one or more RDF <a data-link-type="dfn|abstract-op" href="#dfn-named-graph" class="internalDFN" id="ref-for-dfn-named-graph-1">named-graphs</a>.</p>
+<section id="conformance"><div class="header-wrapper"><h3 id="x1-1-conformance"><bdi class="secno">1.1 </bdi>Conformance</h3><a class="self-link" href="#conformance" aria-label="Permalink for Section 1.1"></a></div><p>As well as sections marked as non-normative, all authoring guidelines, diagrams, examples, and notes in this specification are non-normative. Everything else in this specification is normative.</p><p>
+        The key words <em class="rfc2119">MAY</em>, <em class="rfc2119">MUST</em>, <em class="rfc2119">MUST NOT</em>, <em class="rfc2119">OPTIONAL</em>, <em class="rfc2119">RECOMMENDED</em>, <em class="rfc2119">REQUIRED</em>, <em class="rfc2119">SHALL</em>, <em class="rfc2119">SHALL NOT</em>, <em class="rfc2119">SHOULD</em>, and <em class="rfc2119">SHOULD NOT</em> in this document
+        are to be interpreted as described in
+        <a href="https://www.rfc-editor.org/info/bcp14">BCP 14</a>
+        [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc2119" title="Key words for use in RFCs to Indicate Requirement Levels">RFC2119</a></cite>] [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc8174" title="Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words">RFC8174</a></cite>]
+        when, and only when, they appear in all
+        capitals, as shown here.
+      </p>
+Conformance requirements are expressed with a combination of descriptive assertions and [<cite><a class="bibref" data-link-type="biblio" href="#bib-rfc2119" title="Key words for use in RFCs to Indicate Requirement Levels">RFC2119</a></cite>] terminology. 
+
+<p id="respecRFC2119">The key words 
+  <em class="rfc2119"><em class="rfc2119">MAY</em></em>, 
+  <em class="rfc2119"><em class="rfc2119">MUST</em></em>, 
+  <em class="rfc2119"><em class="rfc2119">MUST NOT</em></em>, 
+  <em class="rfc2119"><em class="rfc2119">REQUIRED</em></em>, 
+  <em class="rfc2119"><em class="rfc2119">SHALL</em></em>, 
+  <em class="rfc2119"><em class="rfc2119">SHALL NOT</em></em>, 
+  <em class="rfc2119"><em class="rfc2119">SHOULD</em></em>, 
+  <em class="rfc2119"><em class="rfc2119">SHOULD NOT</em></em>, 
+  <em class="rfc2119"><em class="rfc2119">RECOMMENDED</em></em>, 
+  <em class="rfc2119"><em class="rfc2119">MAY</em></em>,
+  and <em class="rfc2119"><em class="rfc2119">OPTIONAL</em></em>, 
+  in the normative parts of this document are to be interpreted as described in RFC 2119.
+</p>
+
+</section>
+
+<section id="open-world-assumption"><div class="header-wrapper"><h3 id="x1-2-open-world-assumption"><bdi class="secno">1.2 </bdi>Open World Assumption</h3><a class="self-link" href="#open-world-assumption" aria-label="Permalink for Section 1.2"></a></div>
+<p>This data model follows the Open World Assumption (<a data-link-type="dfn|abstract-op" href="#dfn-owa" class="internalDFN" id="ref-for-dfn-owa-1">OWA</a>), common in the web and Linked Open Data, hence a missing property does not mean that it does not exist,
+just that it is not known.
+For example, in cases where we do not know what the year of publication for a book is, we do not indicate "unknown" or something similar, we rather do not mention the property at all.</p>
+</section></section>
+
+<section id="terminology"><div class="header-wrapper"><h2 id="x2-terminology"><bdi class="secno">2. </bdi>Terminology</h2><a class="self-link" href="#terminology" aria-label="Permalink for Section 2."></a></div>
+<p>Throughout the document, the following terminology is used (sorted alphabetically).</p>
+<dl>
+
+  <dt><dfn id="dfn-belgian-bibliography" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Belgian Bibliography</dfn></dt>
+  <dd>
+    The Belgian Bibliography exists since 1875 and published online since 1998.
+    It consists of all publications published in Belgium or publications by Belgian authors who are domiciled in Belgium published abroad.
+    The bibliography currenclty consists of ten main categories like <code>200 Theology. Religions.</code>
+    or <code>800 Literature. History and literary criticism</code>.
+  </dd>
+
+  <dt><dfn id="dfn-beltrans-genres" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">BELTRANS genres</dfn></dt>
+  <dd>
+    These genres from the <a data-link-type="dfn|abstract-op" href="#dfn-belgian-bibliography" class="internalDFN" id="ref-for-dfn-belgian-bibliography-1">Belgian Bibliography</a> are the main focus of the BELTRANS PhD students.
+    Genres with the following prefix are included: 81, 83, 84, 85, 86, 900, 92, 93, 95, 96, 97. 
+    Thus for instance <code>810 Poetry.</code> or <code>850 Comics.</code>.
+  </dd>
+
+  <dt><dfn id="dfn-correlation-list" data-plurals="correlation lists" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Correlation list</dfn></dt>
+  <dd>
+    A spreadsheet in which a human validator specifies one entity per row
+    and indicates local identifiers of this entity in different columns.
+    I.e. the human validator correlates the different local records by aligning their identifiers in a single row.
+  </dd>
+
+
+  <dt><dfn id="dfn-contributor" data-plurals="contributors" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Contributor</dfn></dt>
+  <dd>
+    A person or organization that contributed to the creation of a <a data-link-type="dfn|abstract-op" href="#dfn-translation" class="internalDFN" id="ref-for-dfn-translation-1">translation</a> or an <a data-link-type="dfn|abstract-op" href="#dfn-original" class="internalDFN" id="ref-for-dfn-original-1">original</a>.
+    We use MARC relator codes to indicate the role that a contributor had in the creation.
+    See also <a data-link-type="dfn|abstract-op" href="#dfn-nationality-filter" class="internalDFN" id="ref-for-dfn-nationality-filter-1">nationality filter</a> that was performed with the help of assigned roles.
+  </dd>
+
+
+
+
+  <dt><dfn id="dfn-in-house-translation" data-plurals="in-house translations" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">In-house translation</dfn></dt>
+  <dd>
+    A specific type of <a data-link-type="dfn|abstract-op" href="#dfn-translation" class="internalDFN" id="ref-for-dfn-translation-2">Translation</a> that was created by an often unknown <a data-link-type="dfn|abstract-op" href="#dfn-translator" class="internalDFN" id="ref-for-dfn-translator-1">Translator</a> internal to the publishing process
+    (e.g. an employee of an organizational <a data-link-type="dfn|abstract-op" href="#dfn-publisher" class="internalDFN" id="ref-for-dfn-publisher-1">Publisher</a>).
+  </dd>
+
+  <dt><dfn id="dfn-literal-value" data-plurals="literal values" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Literal value</dfn></dt>
+  <dd>
+    According to the definition in the RDF standard, a literal is used for values such as strings, numbers and dates. It is thus not a URI. Examples are "Brussels", "42" or "2024-01-01".
+    It can be a language-tagged string like <code>"Brussels"@en</code> or <code>"Bruxelles"@fr</code> or
+    be described with a data type like <code>"2024-01-01"^^xsd:date</code>
+  </dd>
+
+
+
+  <dt><dfn id="dfn-named-graph" data-plurals="named-graphs" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Named-Graph</dfn></dt>
+  <dd>
+    The context URI of an <a data-link-type="dfn|abstract-op" href="#dfn-rdf-triple" class="internalDFN" id="ref-for-dfn-rdf-triple-1">RDF triple</a>, i.e. a fourth component which makes an RDF triple an <a data-link-type="dfn|abstract-op" href="#dfn-rdf-quad" class="internalDFN" id="ref-for-dfn-rdf-quad-1">RDF quad</a>.
+    Among others, this allows to select several RDF triples with the same context URI, thus "within the same named graph".
+  </dd>
+
+  <dt><dfn id="dfn-nationality-filter" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Nationality filter</dfn></dt>
+  <dd>
+    Within BELTRANS we are interested in translations where Belgian's were involved.
+    The nationality filter applies if <a data-link-type="dfn|abstract-op" href="#dfn-contributor" class="internalDFN" id="ref-for-dfn-contributor-1">contributors</a> of one of the following MARC roles
+    are identified to be Belgians (the MARC code is provided in brackets):
+    authors (aut), scenarists (sce), illustrators (ill) or publishing directors (pbd)
+  </dd>
+
+
+
+
+  <dt><dfn id="dfn-original" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Original</dfn></dt>
+  <dd>
+    A book that was published by a <a data-link-type="dfn|abstract-op" href="#dfn-publisher" class="internalDFN" id="ref-for-dfn-publisher-2">Publisher</a> in a specific <a data-link-type="dfn|abstract-op" href="#dfn-source-language" class="internalDFN" id="ref-for-dfn-source-language-1">Source Language</a> and that was not published before in other languages.
+  </dd>
+
+  <dt><dfn id="dfn-prov-agent" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">PROV agent</dfn></dt>
+  <dd>    
+    According to PROV-DM, an agent is something that bears some form of responsibility for an activity taking place, for the existence of an entity, o rfor another agent's activity.
+  </dd>
+
+  <dt><dfn id="dfn-prov-activity" data-plurals="prov activities" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">PROV activity</dfn></dt>
+  <dd>    
+    According to PROV-DM, an activity is something that occurs over a period of time and acts upon or with entities; it may include consuming, processing, transforming, modifying, relocating, using, or generating entities.
+  </dd>
+
+  <dt><dfn id="dfn-prov-entity" data-plurals="prov entities" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">PROV entity</dfn></dt>
+  <dd>    
+    According to PROV-DM, an entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary.
+  </dd>
+
+
+
+
+
+
+  <dt><dfn id="dfn-publisher" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Publisher</dfn></dt>
+  <dd>
+    An organization or an individual that makes information or other forms of creative works available to the public for sale or free of charge,
+    i.e. an organization or an individual that publishes information or other forms of creative works.
+  </dd>
+
+  <dt><dfn id="dfn-rdf-triple" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">RDF Triple</dfn></dt>
+  <dd>
+    A statement with a subject, predicate and object, where the subject and predicate are Uniform Resource Identifiers (URIs) and the object can be a URI or a <a data-link-type="dfn|abstract-op" href="#dfn-literal-value" class="internalDFN" id="ref-for-dfn-literal-value-1">Literal value</a>.
+    See ...
+  </dd>
+
+  <dt><dfn id="dfn-rdf-quad" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">RDF Quad</dfn></dt>
+  <dd>
+    A statement with a context, subject, predicate and object, where the context, subject and predicate are Uniform Resource Identifiers (URIs) and the object can be a URI or a <a data-link-type="dfn|abstract-op" href="#dfn-literal-value" class="internalDFN" id="ref-for-dfn-literal-value-2">Literal value</a>.
+    In the following example, the definition of two books is in the named graph <code>ex:kbr</code>, whereas additional location information is in the named graph <code>ex:geo</code>.
+    <pre class="turtle" aria-busy="false"><code class="hljs">ex:book1 a schema:CreativeWork ex:kbr .
+ex:book2 a schema:CreativeWork ex:kbr .
+ex:book1 schema:locationCreated ex:brussels ex:geo .
+ex:brussels a schema:Place ex:geo .</code></pre>
+  </dd>
+
+
+
+  <dt><dfn id="dfn-rml" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">RML</dfn></dt>
+  <dd>
+    The RDF Mapping Language (RML) is a mapping language defined to express customized mapping rules from heterogeneous data structures and serializations to the RDF data model.
+  </dd>
+
+
+
+
+  <dt><dfn id="dfn-source-language" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Source Language</dfn></dt>
+  <dd>
+    The language a book was originally published in, i.e. the language of an <a data-link-type="dfn|abstract-op" href="#dfn-original" class="internalDFN" id="ref-for-dfn-original-2">Original</a>.
+  </dd>
+
+  <dt><dfn id="dfn-target-language" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Target Language</dfn></dt>
+  <dd>
+    The language of a published book that was translated by a <a data-link-type="dfn|abstract-op" href="#dfn-translator" class="internalDFN" id="ref-for-dfn-translator-2">Translator</a> from a <a data-link-type="dfn|abstract-op" href="#dfn-source-language" class="internalDFN" id="ref-for-dfn-source-language-2">Source Language</a>, i.e. the language of a <a data-link-type="dfn|abstract-op" href="#dfn-translation" class="internalDFN" id="ref-for-dfn-translation-3">Translation</a>.
+  </dd>
+
+  <dt><dfn id="dfn-translation" data-plurals="translations" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Translation</dfn></dt>
+  <dd>
+    A book that was published by a <a data-link-type="dfn|abstract-op" href="#dfn-publisher" class="internalDFN" id="ref-for-dfn-publisher-3">Publisher</a> and that is the result of a translation activity,
+    i.e. a known/unknown <a data-link-type="dfn|abstract-op" href="#dfn-translator" class="internalDFN" id="ref-for-dfn-translator-3">Translator</a> was responsible to translate the <a data-link-type="dfn|abstract-op" href="#dfn-original" class="internalDFN" id="ref-for-dfn-original-3">Original</a> book from a <a data-link-type="dfn|abstract-op" href="#dfn-source-language" class="internalDFN" id="ref-for-dfn-source-language-3">Source Language</a> to a <a data-link-type="dfn|abstract-op" href="#dfn-target-language" class="internalDFN" id="ref-for-dfn-target-language-1">Target Language</a>.
+  </dd>
+
+  <dt><dfn id="dfn-translator" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Translator</dfn></dt>
+  <dd>
+    Someone who translates a (published) book from a <a data-link-type="dfn|abstract-op" href="#dfn-source-language" class="internalDFN" id="ref-for-dfn-source-language-4">Source Language</a> to a <a data-link-type="dfn|abstract-op" href="#dfn-target-language" class="internalDFN" id="ref-for-dfn-target-language-2">Target Language</a>, usually a person.
+    This person might be known or unknown, the latter is often the case for <a data-link-type="dfn|abstract-op" href="#dfn-in-house-translation" class="internalDFN" id="ref-for-dfn-in-house-translation-1">In-house translations</a> where no translator is indicated in the published book or the book metadata.
+  </dd>
+
+  <dt><dfn id="dfn-uuid" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">UUID</dfn></dt>
+  <dd>
+    A Universally Unique Identifier (UUID) is a number of 32 hexadecimal digits that is basically unique.
+    An example is <code>ea8c2233-8694-4e13-998a-c3592eddad5f</code>. The first block consists of random digits, the second block is based on the timestamp,
+    the third block starts with 4, indicating that this is a UUID of version 4, the fourth block are clock sequence bits, and the last block is random again (as this is version 4, in other versions the last block is based on the MAC address of the machine that generated the UUID).
+  </dd>
+
+
+
+
+
+  <dt><dfn id="dfn-alternate-name" data-plurals="alternate names" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">alternate name</dfn></dt>
+  <dd>
+    <a data-link-type="dfn|abstract-op" href="#dfn-authority" class="internalDFN" id="ref-for-dfn-authority-1">Authorities</a> (such as persons or organizations) may have several spellings.
+    Next to the <a data-link-type="dfn|abstract-op" href="#dfn-preferred-name" class="internalDFN" id="ref-for-dfn-preferred-name-1">preferred-name</a> spelling, alternate names record other possible spellings.
+    This makes them useful for Information Retrieval.
+  </dd>
+
+  <dt><dfn id="dfn-authority" data-plurals="authorities" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">authority</dfn></dt>
+  <dd>
+    This term from Information science, often used in the library domain, specifies a record within a controlled vocabulary.
+    Specifically it covers "authorized forms of names, subjects and subject subdivisions" [<cite><a class="bibref" data-link-type="biblio" href="#bib-marc21aut" title="MARC21 Format for Authority Data">MARC21Aut</a></cite>].
+    Historically used as a uniform way to spell something and hence a form of identifier.
+  </dd>
+
+  <dt><dfn id="dfn-data-minimization" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;data minimization&quot;, but nothing links to it. This is usually a spec bug!">data minimization</dfn></dt>
+  <dd>
+    This is a global principle about processing only the necessary amount of personal data.
+    Within Europe it is a fundamental privacy principle as part of the General Data Protection Regulation ([<cite><a class="bibref" data-link-type="biblio" href="#bib-gdpr" title="General Data Protection Regulation">GDPR</a></cite>]).
+  </dd>
+
+  <dt><dfn id="dfn-data-subject" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;data-subject&quot;, but nothing links to it. This is usually a spec bug!">data-subject</dfn></dt>
+  <dd>
+    According to the GDPR: ...
+  </dd>
+
+  <dt><dfn id="dfn-entity" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;entity&quot;, but nothing links to it. This is usually a spec bug!">entity</dfn></dt>
+  <dd>
+    Todo: definition of an entity
+  </dd>
+
+  <dt><dfn id="dfn-isni" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;ISNI&quot;, but nothing links to it. This is usually a spec bug!">ISNI</dfn></dt>
+  <dd>
+    The International Standard Name Identifier (ISO 27729) is used to uniquely identify persons and organisations involved in the creation, production, management and distribution of cultural content. ISNI is a unique and permanent 16-digit number. KBR, the main coordinating partner of MetaBelgica is ISNI registration agency and is empowered to assign new ISNI identifiers.
+  </dd>
+
+  <dt><dfn id="dfn-owa" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">OWA</dfn></dt>
+  <dd>
+    The Open World Assumption (OWA) specifies that ...
+  </dd>
+
+  <dt><dfn id="dfn-property" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;property&quot;, but nothing links to it. This is usually a spec bug!">property</dfn></dt>
+  <dd>
+    Todo: definition of a property
+  </dd>
+
+  <dt><dfn id="dfn-property-instance" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;property instance&quot;, but nothing links to it. This is usually a spec bug!">property instance</dfn></dt>
+  <dd>
+    The usage of a property on an entity, i.e. the value of the property. If John is a person entity, Ghent a city entity and place of birth a property. Then the statement that John was born in Ghent is the property instance.
+  </dd>
+
+
+
+  <dt><dfn id="dfn-preferred-name" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">preferred-name</dfn></dt>
+  <dd>
+    <a data-link-type="dfn|abstract-op" href="#dfn-authority" class="internalDFN" id="ref-for-dfn-authority-2">Authorities</a> (such as persons or organizations) may have several spellings.
+    Next to zero or more <a data-link-type="dfn|abstract-op" href="#dfn-alternate-name" class="internalDFN" id="ref-for-dfn-alternate-name-1">alternate names</a>, preferred-names are the historically uniform way to denote the name in <a data-link-type="dfn|abstract-op" href="#dfn-authority" class="internalDFN" id="ref-for-dfn-authority-3">authority</a> control.
+    For modern web-based systems, a single preferred name (per language) can also serve as "the" label of a record.
+  </dd>
+
+
+
+
+</dl></section>
+
+<section id="data-model"><div class="header-wrapper"><h2 id="x3-data-model"><bdi class="secno">3. </bdi>Data model</h2><a class="self-link" href="#data-model" aria-label="Permalink for Section 3."></a></div>
+<p>This sections provides an overview of a translation and furthermore focuses on the following different aspects and links to other concepts:
+activities, contributors, originals and locations.</p>
+<section id="overview"><div class="header-wrapper"><h3 id="x3-1-overview"><bdi class="secno">3.1 </bdi>Overview</h3><a class="self-link" href="#overview" aria-label="Permalink for Section 3.1"></a></div>
+<p>The following figure provides an overview of the different concepts and how they relate to each other.
+In the remainder of the section we briefly discuss the underlying structure
+and in the next section we zoom into the different aspects of the data model.</p>
+<ul>
+<li>todo: general picture, eventually with different colors, and each colors is then further specified in another section</li>
+</ul>
+<section id="prov-o-model"><div class="header-wrapper"><h4 id="x3-1-1-prov-o-model"><bdi class="secno">3.1.1 </bdi>PROV-O model</h4><a class="self-link" href="#prov-o-model" aria-label="Permalink for Section 3.1.1"></a></div>
+<p>Terms from the PROV ontology, PROV-O (based on the PROV data model (PROV-DM)) are used or extended, but moreover the general principles of PROV are applied in the BELTRANS data model:
+namely that we have <code>agents</code>, <code>activities</code> and <code>entities</code>.</p>
+<section id="agents"><div class="header-wrapper"><h5 id="x3-1-1-1-agents"><bdi class="secno">3.1.1.1 </bdi>Agents</h5><a class="self-link" href="#agents" aria-label="Permalink for Section 3.1.1.1"></a></div>
+<p>A <a data-link-type="dfn|abstract-op" href="#dfn-prov-agent" class="internalDFN" id="ref-for-dfn-prov-agent-1">PROV agent</a> is the overall concept that we use for actors.
+Concretely we use the following two classes of schema.org to indicate such agents:</p>
+<ul>
+<li><code>schema:Person</code></li>
+<li><code>schema:Organization</code></li>
+</ul>
+</section><section id="activities"><div class="header-wrapper"><h5 id="x3-1-1-2-activities"><bdi class="secno">3.1.1.2 </bdi>Activities</h5><a class="self-link" href="#activities" aria-label="Permalink for Section 3.1.1.2"></a></div>
+<p>We use the following <a data-link-type="dfn|abstract-op" href="#dfn-prov-activity" class="internalDFN" id="ref-for-dfn-prov-activity-1">PROV activities</a> that are subclasses we defined on <code>prov:Activity</code>.</p>
+<ul>
+<li><code>btm:TranslationActivity</code>, to be able to specify the creation of a translation based on an original and the related contributor roles.</li>
+<li><code>btm:CorrelationActivity</code>: Within BELTRANS data from different sources are integrated by common identifiers (e.g. two book records based on common ISBN). 
+However, whenever there was no common identifier or where we could not alter one of the data sources, 
+we used <a data-link-type="dfn|abstract-op" href="#dfn-correlation-list" class="internalDFN" id="ref-for-dfn-correlation-list-1">correlation lists</a>. We use this class to indicate that certain entities in our data come from such a manually curated spreadsheet.</li>
+<li><code>btm:CorrelationRemovalActivity</code>: Similar to the explanation above, but such activities are used to indicate which manual curated entities should be removed.</li>
+</ul>
+</section><section id="entities"><div class="header-wrapper"><h5 id="x3-1-1-3-entities"><bdi class="secno">3.1.1.3 </bdi>Entities</h5><a class="self-link" href="#entities" aria-label="Permalink for Section 3.1.1.3"></a></div>
+<p>We use the following <a data-link-type="dfn|abstract-op" href="#dfn-prov-entity" class="internalDFN" id="ref-for-dfn-prov-entity-1">PROV entities</a>:</p>
+<ul>
+<li>Translations</li>
+<li>Originals</li>
+<li>Works</li>
+</ul>
+<p>The following sections specify which concrete classes we use to indicate such entities.</p>
+</section></section><section id="web-annotations"><div class="header-wrapper"><h4 id="x3-1-2-web-annotations"><bdi class="secno">3.1.2 </bdi>Web annotations</h4><a class="self-link" href="#web-annotations" aria-label="Permalink for Section 3.1.2"></a></div>
+<p>We sometimes have to make statements about something based on a certain motivation.
+For this we make use of the W3C Web Annotations standard.</p>
+</section></section><section id="translations"><div class="header-wrapper"><h3 id="x3-2-translations"><bdi class="secno">3.2 </bdi>Translations</h3><a class="self-link" href="#translations" aria-label="Permalink for Section 3.2"></a></div>
+<p>One of the key concepts of the corpus are <a data-link-type="dfn|abstract-op" href="#dfn-translation" class="internalDFN" id="ref-for-dfn-translation-4">Translations</a>. 
+In the following we describe different properties and provide examples.</p>
+<p><strong>Types of translations</strong>
+We reuse the generic class <code>schema:CreativeWork</code> to declare translations.
+Furthermore we use the following self-created classes to further describe
+specific subsets of translations.</p>
+<div class="note" role="note" id="issue-container-generatedID"><div role="heading" class="note-title marker" id="h-note" aria-level="4"><span>Note</span></div><p class="" title="">
+Initially we used the property <code>schema:isPartOf</code> to denote specific subsets,
+for example <code>ex:book schema:isPartOf btid:beltransCorpus</code>.
+However, applications such as SAMPO-UI require to classes to specify
+what is shown in a user interface perspective.
+</p></div>
+
+<ul>
+<li><code>btm:BeltransTranslation</code> (<code>schema:isPartOf btid:beltransCorpus</code>)<ul>
+<li>Instances of this class are translations between Dutch or French, published between 1970-2020 and from which at least one contributor is of Belgian nationality. (see <a data-link-type="dfn|abstract-op" href="#dfn-nationality-filter" class="internalDFN" id="ref-for-dfn-nationality-filter-2">nationality filter</a> for more details.</li>
+</ul>
+</li>
+<li><code>btm:BeltransGenreTranslation</code> (<code>schema:isPartOf btid:beltransGenre</code>)<ul>
+<li>Instances of this class are translations that are assigned one of the <a data-link-type="dfn|abstract-op" href="#dfn-beltrans-genres" class="internalDFN" id="ref-for-dfn-beltrans-genres-1">beltrans genres</a>.</li>
+</ul>
+</li>
+<li><code>btm:MultilingualManifestation</code></li>
+</ul>
+<p>One can use a combination of these classes to query different subsets.
+For example all translations of BELTRANS genre that also pass the nationality filter (instances of <code>btm:BeltransTranslation</code> AND <code>btm:BeltransGenreTranslation</code>.</p>
+<p>The main difference is that in the project we mainly focused on instances of <code>btm:BeltransTranslation</code> with special attention to instances of <code>btm:BeltransGenreTranslation</code>.
+This means that instances of those classes did undergo more manual refinements.</p>
+<p><strong>Identifiers of translations</strong>
+Each translation has a unique <a data-link-type="dfn|abstract-op" href="#dfn-uuid" class="internalDFN" id="ref-for-dfn-uuid-1">UUID</a> identifier. 
+As we integrated data from different data sources, a translation may have more local identifiers.
+Additionally books are usually identified by the International Standard Book Number (ISBN),
+either in its old variant, the 10 digit ISBN-10 or the modern 13 digit ISBN-13.
+The unique BELTRANS ID is indicated with the property <code>dcterms:identifier</code>.
+Other identifiers are indicated by using the BIBFRAME ontology.</p>
+<div class="example" id="example-1">
+        <div class="marker">
+    <a class="self-link" href="#example-1">Example<bdi> 1</bdi></a>
+  </div> <pre aria-busy="false"><code class="hljs css">#
+# <span class="hljs-selector-tag">A</span> book linking <span class="hljs-selector-tag">to</span> different instances of bf:Identifier
+# as well as a direct link to an ISBN-<span class="hljs-number">10</span>
+#
+ex:book a schema:CreativeWork ;
+        dcterms:identifier <span class="hljs-string">"ea8c2233-8694-4e13-998a-c3592eddad5f"</span> ;
+        bibo<span class="hljs-selector-pseudo">:is</span>bn10 "..." ;
+        bf:identifiedBy ex:bookKBR ;
+        bf:identifiedBy ex:bookKB ;
+        bf:identifiedBy ex:bookBnF ;
+        bf:identifiedBy ex:bookUnesco ;
+        bf:identifiedBy ex:bookISBN10 .
+
+ex:bookKBR a bf:Identifier ;
+           rdfs:label <span class="hljs-string">"KBR"</span> ;
+           rdf:value <span class="hljs-string">"..."</span> .
+
+ex:bookBnF a bf:Identifier ;
+           rdfs:label <span class="hljs-string">"BnF"</span> ; 
+           rdf:value <span class="hljs-string">"..."</span> .
+
+ex:bookUnesco a bf:Identifier ;
+              rdfs:label <span class="hljs-string">"Unesco"</span> ;
+              rdf:value <span class="hljs-string">"..."</span> .
+
+ex:bookISBN10 a bf:Identifier ;
+              rdfs:label <span class="hljs-string">"ISBN-10"</span> ;
+              rdf:value <span class="hljs-string">"..."</span> .
+
+</code></pre>
+      </div><p></p>
+<div class="note" role="note" id="issue-container-generatedID-0"><div role="heading" class="note-title marker" id="h-note-0" aria-level="4"><span>Note</span></div><p class="" title="">
+The BIBFRAME ontology also has specific subclasses of bf:Identifier, such as bf:Isni which then does not require a dedicated rdfs:label (as the name is implied by the specific class).
+However, not all identifiers have a specific subclass and because we want a generic
+SPARQL query to obtain all identifiers and their name we always indicate the generic class bf:Identifier
+as well as the related <code>rdfs:label</code> and <code>rdf:value</code>.
+</p></div>
+
+
+<section id="genre-of-translations"><div class="header-wrapper"><h4 id="x3-2-1-genre-of-translations"><bdi class="secno">3.2.1 </bdi>Genre of translations</h4><a class="self-link" href="#genre-of-translations" aria-label="Permalink for Section 3.2.1"></a></div>
+<p>We indicate one or more genres of translations with the property <code>schema:about</code>
+and a URI that represents a genre of the <a data-link-type="dfn|abstract-op" href="#dfn-belgian-bibliography" class="internalDFN" id="ref-for-dfn-belgian-bibliography-2">Belgian Bibliography</a>.
+The URIs are build based on the internal KBR LEXICON code.
+For example <code>LEXICON_000000090</code> for <code>850 Comics.</code>.</p>
+</section><section id="creation-of-translations"><div class="header-wrapper"><h4 id="x3-2-2-creation-of-translations"><bdi class="secno">3.2.2 </bdi>Creation of translations</h4><a class="self-link" href="#creation-of-translations" aria-label="Permalink for Section 3.2.2"></a></div>
+<p>In our PROV-O based data model, translations are the result of a translation activity.</p>
+<p>Todo</p>
+</section><section id="links-to-contributors"><div class="header-wrapper"><h4 id="x3-2-3-links-to-contributors"><bdi class="secno">3.2.3 </bdi>Links to contributors</h4><a class="self-link" href="#links-to-contributors" aria-label="Permalink for Section 3.2.3"></a></div>
+<p>A translation links to <a data-link-type="dfn|abstract-op" href="#dfn-contributor" class="internalDFN" id="ref-for-dfn-contributor-2">contributors</a> in a redundant way.</p>
+<ul>
+<li>Direct links between translations and contributors
+are made with RDF properties based on MARC relator codes.</li>
+<li>Direct links via schema.org properties exist
+for a small subset of roles, namely <code>schema:author</code>, <code>schema:translator</code> and <code>schema:publisher</code>.</li>
+<li>PROV-O annotations in the form of <code>prov:Association</code> instances with the property <code>prov:hadRole</code> and the related translation activity.</li>
+</ul>
+<div class="note" role="note" id="issue-container-generatedID-1"><div role="heading" class="note-title marker" id="h-note-1" aria-level="5"><span>Note</span></div><p class="" title="">
+Currently all three ways of indicating contributors are explicitly part of the RDF data.
+These annotations were created with a single <a data-link-type="dfn|abstract-op" href="#dfn-rml" class="internalDFN" id="ref-for-dfn-rml-1">RML</a> mapping file.
+Another option would be to only indicate the role using the third technique
+and derive the first two automatically via SPARQL INSERT queries or, on query time, with reasoning rules.
+</p></div>
+
+
+<div class="example" id="example-2">
+        <div class="marker">
+    <a class="self-link" href="#example-2">Example<bdi> 2</bdi></a>
+  </div> <pre aria-busy="false"><code class="hljs yaml"><span class="hljs-comment">#</span>
+<span class="hljs-comment"># Definition of a translation with direct links to contributor with role-specific attributes</span>
+<span class="hljs-comment">#</span>
+<span class="hljs-string">ex:book</span> <span class="hljs-string">a</span> <span class="hljs-string">schema:CreativeWork</span> <span class="hljs-string">;</span>
+        <span class="hljs-string">prov:wasGeneratedBy</span> <span class="hljs-string">ex:bookTranslationActivity</span> <span class="hljs-string">;</span>
+        <span class="hljs-string">schema:author</span> <span class="hljs-string">ex:person1</span> <span class="hljs-string">;</span>
+        <span class="hljs-string">marcrel:aut</span> <span class="hljs-string">ex:person1</span> <span class="hljs-string">;</span>
+        <span class="hljs-string">marcrel:ill</span> <span class="hljs-string">ex:person2</span> <span class="hljs-string">.</span>
+
+<span class="hljs-comment">#</span>
+<span class="hljs-comment"># The translation activity linking to one association per contributor</span>
+<span class="hljs-comment">#</span>
+<span class="hljs-string">ex:bookTranslationActivity</span> <span class="hljs-string">a</span> <span class="hljs-string">prov:Activity</span> <span class="hljs-string">;</span>
+                           <span class="hljs-string">prov:generated</span> <span class="hljs-string">ex:book</span> <span class="hljs-string">;</span>
+                           <span class="hljs-string">prov:qualifiedAssociation</span> <span class="hljs-string">ex:bookPerson1Assoc</span> <span class="hljs-string">;</span>
+                           <span class="hljs-string">prov:qualifiedAssociation</span> <span class="hljs-string">ex:bookPerson2Assoc</span> <span class="hljs-string">.</span>
+
+<span class="hljs-comment">#</span>
+<span class="hljs-comment"># Associations indicating in which role a contributor contributed to an activity</span>
+<span class="hljs-comment">#</span>
+<span class="hljs-string">ex:bookPerson1Assoc</span> <span class="hljs-string">a</span> <span class="hljs-string">prov:Association</span> <span class="hljs-string">;</span>
+                    <span class="hljs-string">prov:hadRole</span> <span class="hljs-string">btid:role_aut</span> <span class="hljs-string">;</span>
+                    <span class="hljs-string">prov:activity</span> <span class="hljs-string">ex:bookTranslationActivity</span> <span class="hljs-string">.</span>
+
+<span class="hljs-string">ex:bookPerson2Assoc</span> <span class="hljs-string">a</span> <span class="hljs-string">prov:Association</span> <span class="hljs-string">;</span>
+                    <span class="hljs-string">prov:hadRole</span> <span class="hljs-string">btid:role_ill</span> <span class="hljs-string">;</span>
+                    <span class="hljs-string">prov:activity</span> <span class="hljs-string">ex:bookTranslationActivity</span> <span class="hljs-string">.</span>
+
+</code></pre>
+      </div>                          <p></p>
+</section><section id="links-to-locations"><div class="header-wrapper"><h4 id="x3-2-4-links-to-locations"><bdi class="secno">3.2.4 </bdi>Links to locations</h4><a class="self-link" href="#links-to-locations" aria-label="Permalink for Section 3.2.4"></a></div>
+<p>Location information is either stored as <a data-link-type="dfn|abstract-op" href="#dfn-literal-value" class="internalDFN" id="ref-for-dfn-literal-value-3">literal values</a> or after an enrichment step by using URL entities.</p>
+</section><section id="generatedID"><div class="header-wrapper"><h4 id="x3-2-5"><bdi class="secno">3.2.5 </bdi>??</h4><a class="self-link" href="#generatedID" aria-label="Permalink for Section 3.2.5"></a></div>
+<ul>
+<li>btm:sourceLanguage</li>
+</ul>
+</section><section id="other-literal-values-of-translations"><div class="header-wrapper"><h4 id="x3-2-6-other-literal-values-of-translations"><bdi class="secno">3.2.6 </bdi>Other literal values of translations</h4><a class="self-link" href="#other-literal-values-of-translations" aria-label="Permalink for Section 3.2.6"></a></div>
+<p>A translation has the following literal properties that we did not yet discuss in detail:</p>
+<ul>
+<li><code>schema:name</code></li>
+<li><code>schema:datePublished</code></li>
+<li><code>bibo:isbn10</code></li>
+<li><code>bibo:isbn13</code></li>
+<li><code>rdfs:comment</code></li>
+<li><code>rdfs:label</code></li>
+</ul>
+</section></section><section id="contributors"><div class="header-wrapper"><h3 id="x3-3-contributors"><bdi class="secno">3.3 </bdi>Contributors</h3><a class="self-link" href="#contributors" aria-label="Permalink for Section 3.3"></a></div>
+<p>Persons and Organizations</p>
+<p>Mention the different roles and how roles are assigned based on specific properties or via general prov:role association</p>
+<ul>
+<li><code>btm:hasNameVariant</code></li>
+<li><code>btm:hasPseudonym</code></li>
+<li><code>btm:isPseudonymOf</code></li>
+</ul>
+</section><section id="location"><div class="header-wrapper"><h3 id="x3-4-location"><bdi class="secno">3.4 </bdi>Location</h3><a class="self-link" href="#location" aria-label="Permalink for Section 3.4"></a></div>
+<p>How geo information is encoded</p>
+<ul>
+<li><code>btm:isoCode</code></li>
+<li><code>btm:matchCandidate</code></li>
+</ul>
+</section><section id="originals"><div class="header-wrapper"><h3 id="x3-5-originals"><bdi class="secno">3.5 </bdi>Originals</h3><a class="self-link" href="#originals" aria-label="Permalink for Section 3.5"></a></div>
+</section><section id="works"><div class="header-wrapper"><h3 id="x3-6-works"><bdi class="secno">3.6 </bdi>Works</h3><a class="self-link" href="#works" aria-label="Permalink for Section 3.6"></a></div>
+</section></section>
+
+<section id="serialization"><div class="header-wrapper"><h2 id="x4-corpus-serialization"><bdi class="secno">4. </bdi>Corpus Serialization</h2><a class="self-link" href="#serialization" aria-label="Permalink for Section 4."></a></div>
+<p>During the project we used several <a data-link-type="dfn|abstract-op" href="#dfn-named-graph" class="internalDFN" id="ref-for-dfn-named-graph-2">named-graphs</a> to store the data.
+However, this makes SPARQL queries more complex and hence we also provide
+a serialization in a single graph for easier accessibility.</p>
+<section id="multi-graph-serialization"><div class="header-wrapper"><h3 id="x4-1-multi-graph-serialization"><bdi class="secno">4.1 </bdi>Multi-graph serialization</h3><a class="self-link" href="#multi-graph-serialization" aria-label="Permalink for Section 4.1"></a></div>
+<p>During the project we used several <a data-link-type="dfn|abstract-op" href="#dfn-named-graph" class="internalDFN" id="ref-for-dfn-named-graph-3">named-graphs</a> to store the data.
+i.e. statements about a resource <x> in one graph, but additional statements in other graphs.
+This allowed us to perform update operations on particular subsets of the statements.</x></p>
+<p>We used the following named graphs to store (generated) RDF per data source.</p>
+<ul>
+<li><code>http://master-data</code></li>
+<li><code>http://isni-sru</code></li>
+<li><code>http://kbr-syracuse</code></li>
+<li><code>http://kbr-linked-authorities</code></li>
+<li><code>http://kbr-originals</code></li>
+<li><code>http://bnf-originals</code></li>
+<li><code>http://bnf-publications</code></li>
+<li><code>http://kb-publications</code></li>
+<li><code>http://kb-linked-authorities</code></li>
+<li><code>http://kb-originals</code></li>
+<li><code>http://unesco</code></li>
+</ul>
+<p>The following named graphs contain the integrated data, i.e. the BELTRANS database with dedicated records, referring to source records in the respective data source named graphs.</p>
+<ul>
+<li><code>http://beltrans-manifestations</code></li>
+<li><code>http://beltrans-contributors</code></li>
+<li><code>http://beltrans-geo</code></li>
+<li><code>http://beltrans-originals</code></li>
+<li><code>http://beltrans-works</code></li>
+</ul>
+<p>For example, based on properties with textual location information such as <code>ex:book schema:locationCreated "Brussel"</code>, stored in one named graph,
+we had a Python script that created structured referenced data which we stored in another named graph, e.g. <code>ex:book schema:locationCreated ex:brussel . ex:brussel rdf:type schema:Place ; rdfs:label "Brussel" .</code>.
+In a SPARQL query one can indicate which <code>schema:locationCreated</code> you are interested in by specifying one of the named graphs.</p>
+</section><section id="single-graph-serialization"><div class="header-wrapper"><h3 id="x4-2-single-graph-serialization"><bdi class="secno">4.2 </bdi>Single-graph serialization</h3><a class="self-link" href="#single-graph-serialization" aria-label="Permalink for Section 4.2"></a></div>
+<p>The consolidated corpus data are available in a single graph.
+This required a data migration from the more-rich multi-graph setup to a single graph
+in a semantically sound way.
+For example, querying <code>schema:locationCreated</code> values from our corpus in a single graph
+would result in literal values such as "Brussels" as well as instances of <code>schema:Place</code>
+if we simply would copy everything over.
+Hence we have to make sure that we get uniform query results by for example using different properties
+or decide to only migrate one of the representations, in this example this is either the literal or the object.</p>
+</section></section>
+
+
+
+
+<section id="references" class="appendix"><div class="header-wrapper"><h2 id="a-references"><bdi class="secno">A. </bdi>References</h2><a class="self-link" href="#references" aria-label="Permalink for Appendix A."></a></div><section id="normative-references"><div class="header-wrapper"><h3 id="a-1-normative-references"><bdi class="secno">A.1 </bdi>Normative references</h3><a class="self-link" href="#normative-references" aria-label="Permalink for Appendix A.1"></a></div>
+    
+    <dl class="bibliography"><dt id="bib-gdpr">[GDPR]</dt><dd>
+      <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0679-20160504"><cite>General Data Protection Regulation</cite></a>. URL: <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0679-20160504">https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0679-20160504</a>
+    </dd><dt id="bib-marc21aut">[MARC21Aut]</dt><dd>
+      <a href="https://www.loc.gov/marc/authority/"><cite>MARC21 Format for Authority Data</cite></a>.  Library of Congress (United States). URL: <a href="https://www.loc.gov/marc/authority/">https://www.loc.gov/marc/authority/</a>
+    </dd><dt id="bib-rfc2119">[RFC2119]</dt><dd>
+      <a href="https://www.rfc-editor.org/rfc/rfc2119"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. S. Bradner.  IETF. March 1997. Best Current Practice. URL: <a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>
+    </dd><dt id="bib-rfc8174">[RFC8174]</dt><dd>
+      <a href="https://www.rfc-editor.org/rfc/rfc8174"><cite>Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words</cite></a>. B. Leiba.  IETF. May 2017. Best Current Practice. URL: <a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>
+    </dd></dl>
+  </section></section><p role="navigation" id="back-to-top">
+    <a href="#title"><abbr title="Back to Top">↑</abbr></a>
+  </p><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-belgian-bibliography" aria-label="Links in this document to definition: Belgian Bibliography">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-belgian-bibliography" aria-label="Permalink for definition: Belgian Bibliography. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-belgian-bibliography-1" title="§ 2. Terminology">§ 2. Terminology</a> 
+    </li><li>
+      <a href="#ref-for-dfn-belgian-bibliography-2" title="§ 3.2.1 Genre of translations">§ 3.2.1 Genre of translations</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-beltrans-genres" aria-label="Links in this document to definition: BELTRANS genres">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-beltrans-genres" aria-label="Permalink for definition: BELTRANS genres. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-beltrans-genres-1" title="§ 3.2 Translations">§ 3.2 Translations</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-correlation-list" aria-label="Links in this document to definition: Correlation list">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-correlation-list" aria-label="Permalink for definition: Correlation list. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-correlation-list-1" title="§ 3.1.1.2 Activities">§ 3.1.1.2 Activities</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-contributor" aria-label="Links in this document to definition: Contributor">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-contributor" aria-label="Permalink for definition: Contributor. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-contributor-1" title="§ 2. Terminology">§ 2. Terminology</a> 
+    </li><li>
+      <a href="#ref-for-dfn-contributor-2" title="§ 3.2.3 Links to contributors">§ 3.2.3 Links to contributors</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-in-house-translation" aria-label="Links in this document to definition: In-house translation">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-in-house-translation" aria-label="Permalink for definition: In-house translation. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-in-house-translation-1" title="§ 2. Terminology">§ 2. Terminology</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-literal-value" aria-label="Links in this document to definition: Literal value">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-literal-value" aria-label="Permalink for definition: Literal value. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-literal-value-1" title="§ 2. Terminology">§ 2. Terminology</a> <a href="#ref-for-dfn-literal-value-2" title="Reference 2">(2)</a> 
+    </li><li>
+      <a href="#ref-for-dfn-literal-value-3" title="§ 3.2.4 Links to locations">§ 3.2.4 Links to locations</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-named-graph" aria-label="Links in this document to definition: Named-Graph">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-named-graph" aria-label="Permalink for definition: Named-Graph. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-named-graph-1" title="§ 1. Introduction">§ 1. Introduction</a> 
+    </li><li>
+      <a href="#ref-for-dfn-named-graph-2" title="§ 4. Corpus Serialization">§ 4. Corpus Serialization</a> 
+    </li><li>
+      <a href="#ref-for-dfn-named-graph-3" title="§ 4.1 Multi-graph serialization">§ 4.1 Multi-graph serialization</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-nationality-filter" aria-label="Links in this document to definition: Nationality filter">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-nationality-filter" aria-label="Permalink for definition: Nationality filter. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-nationality-filter-1" title="§ 2. Terminology">§ 2. Terminology</a> 
+    </li><li>
+      <a href="#ref-for-dfn-nationality-filter-2" title="§ 3.2 Translations">§ 3.2 Translations</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-original" aria-label="Links in this document to definition: Original">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-original" aria-label="Permalink for definition: Original. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-original-1" title="§ 2. Terminology">§ 2. Terminology</a> <a href="#ref-for-dfn-original-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-original-3" title="Reference 3">(3)</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-prov-agent" aria-label="Links in this document to definition: PROV agent">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-prov-agent" aria-label="Permalink for definition: PROV agent. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-prov-agent-1" title="§ 3.1.1.1 Agents">§ 3.1.1.1 Agents</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-prov-activity" aria-label="Links in this document to definition: PROV activity">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-prov-activity" aria-label="Permalink for definition: PROV activity. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-prov-activity-1" title="§ 3.1.1.2 Activities">§ 3.1.1.2 Activities</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-prov-entity" aria-label="Links in this document to definition: PROV entity">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-prov-entity" aria-label="Permalink for definition: PROV entity. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-prov-entity-1" title="§ 3.1.1.3 Entities">§ 3.1.1.3 Entities</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-publisher" aria-label="Links in this document to definition: Publisher">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-publisher" aria-label="Permalink for definition: Publisher. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-publisher-1" title="§ 2. Terminology">§ 2. Terminology</a> <a href="#ref-for-dfn-publisher-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-publisher-3" title="Reference 3">(3)</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-rdf-triple" aria-label="Links in this document to definition: RDF Triple">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-rdf-triple" aria-label="Permalink for definition: RDF Triple. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-rdf-triple-1" title="§ 2. Terminology">§ 2. Terminology</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-rdf-quad" aria-label="Links in this document to definition: RDF Quad">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-rdf-quad" aria-label="Permalink for definition: RDF Quad. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-rdf-quad-1" title="§ 2. Terminology">§ 2. Terminology</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-rml" aria-label="Links in this document to definition: RML">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-rml" aria-label="Permalink for definition: RML. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-rml-1" title="§ 3.2.3 Links to contributors">§ 3.2.3 Links to contributors</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-source-language" aria-label="Links in this document to definition: Source Language">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-source-language" aria-label="Permalink for definition: Source Language. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-source-language-1" title="§ 2. Terminology">§ 2. Terminology</a> <a href="#ref-for-dfn-source-language-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-source-language-3" title="Reference 3">(3)</a> <a href="#ref-for-dfn-source-language-4" title="Reference 4">(4)</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-target-language" aria-label="Links in this document to definition: Target Language">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-target-language" aria-label="Permalink for definition: Target Language. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-target-language-1" title="§ 2. Terminology">§ 2. Terminology</a> <a href="#ref-for-dfn-target-language-2" title="Reference 2">(2)</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-translation" aria-label="Links in this document to definition: Translation">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-translation" aria-label="Permalink for definition: Translation. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-translation-1" title="§ 2. Terminology">§ 2. Terminology</a> <a href="#ref-for-dfn-translation-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-translation-3" title="Reference 3">(3)</a> 
+    </li><li>
+      <a href="#ref-for-dfn-translation-4" title="§ 3.2 Translations">§ 3.2 Translations</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-translator" aria-label="Links in this document to definition: Translator">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-translator" aria-label="Permalink for definition: Translator. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-translator-1" title="§ 2. Terminology">§ 2. Terminology</a> <a href="#ref-for-dfn-translator-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-translator-3" title="Reference 3">(3)</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-uuid" aria-label="Links in this document to definition: UUID">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-uuid" aria-label="Permalink for definition: UUID. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-uuid-1" title="§ 3.2 Translations">§ 3.2 Translations</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-alternate-name" aria-label="Links in this document to definition: alternate name">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-alternate-name" aria-label="Permalink for definition: alternate name. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-alternate-name-1" title="§ 2. Terminology">§ 2. Terminology</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-authority" aria-label="Links in this document to definition: authority">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-authority" aria-label="Permalink for definition: authority. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-authority-1" title="§ 2. Terminology">§ 2. Terminology</a> <a href="#ref-for-dfn-authority-2" title="Reference 2">(2)</a> <a href="#ref-for-dfn-authority-3" title="Reference 3">(3)</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-data-minimization" aria-label="Links in this document to definition: data minimization">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-data-minimization" aria-label="Permalink for definition: data minimization. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+      <li>Not referenced in this document.</li>
+    </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-data-subject" aria-label="Links in this document to definition: data-subject">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-data-subject" aria-label="Permalink for definition: data-subject. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+      <li>Not referenced in this document.</li>
+    </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-entity" aria-label="Links in this document to definition: entity">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-entity" aria-label="Permalink for definition: entity. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+      <li>Not referenced in this document.</li>
+    </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-isni" aria-label="Links in this document to definition: ISNI">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-isni" aria-label="Permalink for definition: ISNI. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+      <li>Not referenced in this document.</li>
+    </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-owa" aria-label="Links in this document to definition: OWA">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-owa" aria-label="Permalink for definition: OWA. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-owa-1" title="§ 1.2 Open World Assumption">§ 1.2 Open World Assumption</a> 
+    </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-property" aria-label="Links in this document to definition: property">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-property" aria-label="Permalink for definition: property. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+      <li>Not referenced in this document.</li>
+    </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-property-instance" aria-label="Links in this document to definition: property instance">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-property-instance" aria-label="Permalink for definition: property instance. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+      <li>Not referenced in this document.</li>
+    </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-preferred-name" aria-label="Links in this document to definition: preferred-name">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-preferred-name" aria-label="Permalink for definition: preferred-name. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+      <a href="#ref-for-dfn-preferred-name-1" title="§ 2. Terminology">§ 2. Terminology</a> 
+    </li>
+  </ul>
+    </div><script id="respec-highlight-vars">(() => {
+// @ts-check
+
+if (document.respec) {
+  document.respec.ready.then(setupVarHighlighter);
+} else {
+  setupVarHighlighter();
+}
+
+function setupVarHighlighter() {
+  document
+    .querySelectorAll("var")
+    .forEach(varElem => varElem.addEventListener("click", highlightListener));
+}
+
+function highlightListener(ev) {
+  ev.stopPropagation();
+  const { target: varElem } = ev;
+  const hightligtedElems = highlightVars(varElem);
+  const resetListener = () => {
+    const hlColor = getHighlightColor(varElem);
+    hightligtedElems.forEach(el => removeHighlight(el, hlColor));
+    [...HL_COLORS.keys()].forEach(key => HL_COLORS.set(key, true));
+  };
+  if (hightligtedElems.length) {
+    document.body.addEventListener("click", resetListener, { once: true });
+  }
+}
+
+// availability of highlight colors. colors from var.css
+const HL_COLORS = new Map([
+  ["respec-hl-c1", true],
+  ["respec-hl-c2", true],
+  ["respec-hl-c3", true],
+  ["respec-hl-c4", true],
+  ["respec-hl-c5", true],
+  ["respec-hl-c6", true],
+  ["respec-hl-c7", true],
+]);
+
+function getHighlightColor(target) {
+  // return current colors if applicable
+  const { value } = target.classList;
+  const re = /respec-hl-\w+/;
+  const activeClass = re.test(value) && value.match(re);
+  if (activeClass) return activeClass[0];
+
+  // first color preference
+  if (HL_COLORS.get("respec-hl-c1") === true) return "respec-hl-c1";
+
+  // otherwise get some other available color
+  return [...HL_COLORS.keys()].find(c => HL_COLORS.get(c)) || "respec-hl-c1";
+}
+
+function highlightVars(varElem) {
+  const textContent = norm(varElem.textContent);
+  const parent = varElem.closest(".algorithm, section");
+  const highlightColor = getHighlightColor(varElem);
+
+  const varsToHighlight = [...parent.querySelectorAll("var")].filter(
+    el =>
+      norm(el.textContent) === textContent &&
+      el.closest(".algorithm, section") === parent
+  );
+
+  // update availability of highlight color
+  const colorStatus = varsToHighlight[0].classList.contains("respec-hl");
+  HL_COLORS.set(highlightColor, colorStatus);
+
+  // highlight vars
+  if (colorStatus) {
+    varsToHighlight.forEach(el => removeHighlight(el, highlightColor));
+    return [];
+  } else {
+    varsToHighlight.forEach(el => addHighlight(el, highlightColor));
+  }
+  return varsToHighlight;
+}
+
+function removeHighlight(el, highlightColor) {
+  el.classList.remove("respec-hl", highlightColor);
+  // clean up empty class attributes so they don't come in export
+  if (!el.classList.length) el.removeAttribute("class");
+}
+
+function addHighlight(elem, highlightColor) {
+  elem.classList.add("respec-hl", highlightColor);
+}
+
+/**
+ * Same as `norm` from src/core/utils, but our build process doesn't allow
+ * imports in runtime scripts, so duplicated here.
+ * @param {string} str
+ */
+function norm(str) {
+  return str.trim().replace(/\s+/g, " ");
+}
+})()</script><script id="respec-dfn-panel">(() => {
+// @ts-check
+if (document.respec) {
+  document.respec.ready.then(setupPanel);
+} else {
+  setupPanel();
+}
+
+function setupPanel() {
+  const listener = panelListener();
+  document.body.addEventListener("keydown", listener);
+  document.body.addEventListener("click", listener);
+}
+
+function panelListener() {
+  /** @type {HTMLElement} */
+  let panel = null;
+  return event => {
+    const { target, type } = event;
+
+    if (!(target instanceof HTMLElement)) return;
+
+    // For keys, we only care about Enter key to activate the panel
+    // otherwise it's activated via a click.
+    if (type === "keydown" && event.key !== "Enter") return;
+
+    const action = deriveAction(event);
+
+    switch (action) {
+      case "show": {
+        hidePanel(panel);
+        /** @type {HTMLElement} */
+        const dfn = target.closest("dfn, .index-term");
+        panel = document.getElementById(`dfn-panel-for-${dfn.id}`);
+        const coords = deriveCoordinates(event);
+        displayPanel(dfn, panel, coords);
+        break;
+      }
+      case "dock": {
+        panel.style.left = null;
+        panel.style.top = null;
+        panel.classList.add("docked");
+        break;
+      }
+      case "hide": {
+        hidePanel(panel);
+        panel = null;
+        break;
+      }
+    }
+  };
+}
+
+/**
+ * @param {MouseEvent|KeyboardEvent} event
+ */
+function deriveCoordinates(event) {
+  const target = /** @type HTMLElement */ (event.target);
+
+  // We prevent synthetic AT clicks from putting
+  // the dialog in a weird place. The AT events sometimes
+  // lack coordinates, so they have clientX/Y = 0
+  const rect = target.getBoundingClientRect();
+  if (
+    event instanceof MouseEvent &&
+    event.clientX >= rect.left &&
+    event.clientY >= rect.top
+  ) {
+    // The event probably happened inside the bounding rect...
+    return { x: event.clientX, y: event.clientY };
+  }
+
+  // Offset to the middle of the element
+  const x = rect.x + rect.width / 2;
+  // Placed at the bottom of the element
+  const y = rect.y + rect.height;
+  return { x, y };
+}
+
+/**
+ * @param {Event} event
+ */
+function deriveAction(event) {
+  const target = /** @type {HTMLElement} */ (event.target);
+  const hitALink = !!target.closest("a");
+  if (target.closest("dfn:not([data-cite]), .index-term")) {
+    return hitALink ? "none" : "show";
+  }
+  if (target.closest(".dfn-panel")) {
+    if (hitALink) {
+      return target.classList.contains("self-link") ? "hide" : "dock";
+    }
+    const panel = target.closest(".dfn-panel");
+    return panel.classList.contains("docked") ? "hide" : "none";
+  }
+  if (document.querySelector(".dfn-panel:not([hidden])")) {
+    return "hide";
+  }
+  return "none";
+}
+
+/**
+ * @param {HTMLElement} dfn
+ * @param {HTMLElement} panel
+ * @param {{ x: number, y: number }} clickPosition
+ */
+function displayPanel(dfn, panel, { x, y }) {
+  panel.hidden = false;
+  // distance (px) between edge of panel and the pointing triangle (caret)
+  const MARGIN = 20;
+
+  const dfnRects = dfn.getClientRects();
+  // Find the `top` offset when the `dfn` can be spread across multiple lines
+  let closestTop = 0;
+  let minDiff = Infinity;
+  for (const rect of dfnRects) {
+    const { top, bottom } = rect;
+    const diffFromClickY = Math.abs((top + bottom) / 2 - y);
+    if (diffFromClickY < minDiff) {
+      minDiff = diffFromClickY;
+      closestTop = top;
+    }
+  }
+
+  const top = window.scrollY + closestTop + dfnRects[0].height;
+  const left = x - MARGIN;
+  panel.style.left = `${left}px`;
+  panel.style.top = `${top}px`;
+
+  // Find if the panel is flowing out of the window
+  const panelRect = panel.getBoundingClientRect();
+  const SCREEN_WIDTH = Math.min(window.innerWidth, window.screen.width);
+  if (panelRect.right > SCREEN_WIDTH) {
+    const newLeft = Math.max(MARGIN, x + MARGIN - panelRect.width);
+    const newCaretOffset = left - newLeft;
+    panel.style.left = `${newLeft}px`;
+    /** @type {HTMLElement} */
+    const caret = panel.querySelector(".caret");
+    caret.style.left = `${newCaretOffset}px`;
+  }
+
+  // As it's a dialog, we trap focus.
+  // TODO: when <dialog> becomes a implemented, we should really
+  // use that.
+  trapFocus(panel, dfn);
+}
+
+/**
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function trapFocus(panel, dfn) {
+  /** @type NodeListOf<HTMLAnchorElement> elements */
+  const anchors = panel.querySelectorAll("a[href]");
+  // No need to trap focus
+  if (!anchors.length) return;
+
+  // Move focus to first anchor element
+  const first = anchors.item(0);
+  first.focus();
+
+  const trapListener = createTrapListener(anchors, panel, dfn);
+  panel.addEventListener("keydown", trapListener);
+
+  // Hiding the panel releases the trap
+  const mo = new MutationObserver(records => {
+    const [record] = records;
+    const target = /** @type HTMLElement */ (record.target);
+    if (target.hidden) {
+      panel.removeEventListener("keydown", trapListener);
+      mo.disconnect();
+    }
+  });
+  mo.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+}
+
+/**
+ *
+ * @param {NodeListOf<HTMLAnchorElement>} anchors
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function createTrapListener(anchors, panel, dfn) {
+  const lastIndex = anchors.length - 1;
+  let currentIndex = 0;
+  return event => {
+    switch (event.key) {
+      // Hitting "Tab" traps us in a nice loop around elements.
+      case "Tab": {
+        event.preventDefault();
+        currentIndex += event.shiftKey ? -1 : +1;
+        if (currentIndex < 0) {
+          currentIndex = lastIndex;
+        } else if (currentIndex > lastIndex) {
+          currentIndex = 0;
+        }
+        anchors.item(currentIndex).focus();
+        break;
+      }
+
+      // Hitting "Enter" on an anchor releases the trap.
+      case "Enter":
+        hidePanel(panel);
+        break;
+
+      // Hitting "Escape" returns focus to dfn.
+      case "Escape":
+        hidePanel(panel);
+        dfn.focus();
+        return;
+    }
+  };
+}
+
+/** @param {HTMLElement} panel */
+function hidePanel(panel) {
+  if (!panel) return;
+  panel.hidden = true;
+  panel.classList.remove("docked");
+}
+})()</script><script src="https://www.w3.org/scripts/TR/2021/fixup.js"></script></body></html>
